@@ -26,7 +26,8 @@ behalf identifies themselves as being from ToolTwist.
   **self-assessed**. Use of the Parbake name that breaks this rule is not permitted.
 
 ## Changes
-- Proposals are made as public GitHub issues or pull requests on the spec repository.
+- Questions and early ideas go in GitHub Discussions. Proposals are made as public GitHub
+  issues (using the spec change template) or pull requests on the spec repository.
 - Changes to the normative text (points, evidence, level rules) get **14 days of public
   comment** before release, and the maintainer records the outcome and reasons.
 - The spec uses semantic versioning. Claims always cite the spec version they were made

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question or share an idea
+    url: https://github.com/parbake-org/parbake/discussions
+    about: Questions, early ideas and general comments on Parbake are welcome in Discussions.
+  - name: Read the standard
+    url: https://parbake.org
+    about: The specification, the Fit method and the free skills.

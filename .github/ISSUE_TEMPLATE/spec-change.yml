@@ -1,0 +1,53 @@
+name: Propose a change to the spec
+description: Suggest a change to the Parbake specification, the Fit method or the parbake.yaml format.
+title: "[Spec] "
+labels: ["spec change"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Parbake. Changes to the normative text (the ten points, their evidence and the level rules) get 14 days of public comment before release, and the maintainer records the outcome and reasons. See [GOVERNANCE.md](https://github.com/parbake-org/parbake/blob/main/GOVERNANCE.md).
+
+        For a question or an early idea, a [discussion](https://github.com/parbake-org/parbake/discussions) is a better place to start.
+  - type: dropdown
+    id: document
+    attributes:
+      label: Which document?
+      options:
+        - Parbake specification (spec/parbake-v0.1.md)
+        - Parbake Fit method (spec/parbake-fit-v0.1.md)
+        - parbake.yaml format (manifest/)
+        - Governance
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: section
+    attributes:
+      label: Section or point
+      description: For example "§5, point 7 Operable" or "Fit method, finish estimate".
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing?
+      description: Describe the problem as you have met it. A real case helps most.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What do you propose?
+      description: The change you would make. Suggested wording is welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Who would this affect?
+      description: For example publishers, buyers or assessors, and whether existing levels would change.
+  - type: checkboxes
+    id: disclosure
+    attributes:
+      label: Disclosure
+      options:
+        - label: I have stated below any interest I have, such as a product, employer or client affected by this change.

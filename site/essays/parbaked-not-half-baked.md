@@ -86,6 +86,6 @@ That is also why it is open. The specification is free to use under CC BY 4.0, a
 
 If you build business software, publish your journeys and your gaps, and let your customers finish the rest. If you buy it, ask the three questions: what level, who scored it, and how much is left. If you think the standard is wrong somewhere, say so: version 0.1 is a draft, and it should be argued with.
 
-Parbaked, not half-baked. The [specification](spec.html), the [skills](skills.html) and the [way to comment](https://github.com/parbake-org/parbake) are all open.
+Parbaked, not half-baked. The [specification](spec.html), the [skills](skills.html) and the [way to comment](https://github.com/parbake-org/parbake/discussions) are all open.
 
 *Philip Callender created Parbake and maintains the specification. He is CEO of ToolTwist, which owns and runs WBSP, a software catalogue that plans to adopt the standard.*

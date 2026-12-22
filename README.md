@@ -36,8 +36,14 @@ The skills evaluate only the packages you give them. A result you produce yourse
 **self-assessed**. Only a Parbake Accredited Assessor can score an **accredited Parbake Level**.
 
 ## Comment on the standard
-Open an issue or a pull request. Proposed changes to the spec get 14 days of public comment
-before release (see [GOVERNANCE.md](GOVERNANCE.md)).
+- **Questions, ideas and general comments:** start a
+  [discussion](https://github.com/parbake-org/parbake/discussions).
+- **A specific change to the spec:** open an issue with the
+  [spec change template](https://github.com/parbake-org/parbake/issues/new?template=spec-change.yml),
+  or a pull request.
+
+Proposed changes to the normative text get 14 days of public comment before release
+(see [GOVERNANCE.md](GOVERNANCE.md)).
 
 ## Building the website
 ```
