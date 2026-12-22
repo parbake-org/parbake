@@ -14,6 +14,7 @@ Every public Parbake Level must say who scored it. An "accredited Parbake Level"
 Journeys, Proven, Tested, Deployable, Secured, Performant, Operable, Documented, Finishable, Compliant.
 
 ## Pages
+- [Parbaked, not half-baked: the case for unfinished software](essay.html): the founding essay by Philip Callender, explaining why software built to about 85% and finished with AI is the better product, and how buyers can trust it
 - [The Parbake scale](scale.html): the ten points and how the level is counted
 - [Fit and finish](fit.html): matching journeys, the fit score and the finish estimate
 - [Run it yourself](skills.html): the Parbake Skills and Parbake Fit Skills, run locally with your own AI

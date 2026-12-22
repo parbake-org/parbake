@@ -20,7 +20,7 @@ SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
 DIST = SITE / "dist"
 
-NAV = [("scale", "The scale", "scale.html"), ("fit", "Fit & finish", "fit.html"),
+NAV = [("why", "Why Parbake", "essay.html"), ("scale", "The scale", "scale.html"), ("fit", "Fit & finish", "fit.html"),
        ("skills", "Run it yourself", "skills.html"),
        ("buyers", "Buyers", "buyers.html"), ("publishers", "Publishers", "publishers.html"),
        ("assessors", "Assessors", "accreditation.html"), ("spec", "Spec", "spec.html"),
@@ -82,14 +82,17 @@ def points_cards():
     return '<div class="pts">' + "".join(out) + "</div>"
 
 
-def page(meta, body, current):
+def page(meta, body, current, name="index.html"):
     cur = ' aria-current="page"'
     nav = "".join(f'<a href="{href}"{cur if key == current else ""}>{label}</a>'
                   for key, label, href in NAV)
     title = meta["title"]
     full_title = "Parbake" if current == "home" else f"{title} · Parbake"
     tpl = (SITE / "templates" / "base.html").read_text()
+    url = "https://parbake.org/" + ("" if name == "index.html" else name)
     return (tpl.replace("{{title}}", html.escape(full_title))
+               .replace("{{url}}", url)
+               .replace("{{og_type}}", meta.get("og_type", "website"))
                .replace("{{description}}", html.escape(meta["description"]))
                .replace("{{nav}}", nav)
                .replace("{{body}}", body))
@@ -121,7 +124,7 @@ def main():
         raw = frag.read_text()
         first, rest = raw.split("\n", 1)
         meta = json.loads(first.strip()[4:-3])
-        (DIST / frag.name).write_text(page(meta, render(rest), meta.get("nav", "")))
+        (DIST / frag.name).write_text(page(meta, render(rest), meta.get("nav", ""), frag.name))
 
     note = ('<p class="note">Draft for review. The text below is generated from the specification '
             'source, so it always matches the current version.</p>')
@@ -140,7 +143,18 @@ def main():
     ]
     for name, src, title, desc, intro in specs:
         meta, body = md_page(src, title, desc, intro)
-        (DIST / name).write_text(page(meta, body, "spec" if name != "governance.html" else "about"))
+        (DIST / name).write_text(page(meta, body, "spec" if name != "governance.html" else "about", name))
+
+    # The founding essay: Markdown in site/essays/, with a byline under the title.
+    byline = ('<p class="note">By Philip Callender, ToolTwist · 22 December 2026 · '
+              'First published at parbake.org</p>')
+    meta, body = md_page(SITE / "essays/parbaked-not-half-baked.md",
+                         "Parbaked, not half-baked: the case for unfinished software",
+                         "Why the best business software now stops on purpose at about 85%, and what a "
+                         "buyer needs before trusting software that arrives unfinished. By Philip Callender.",
+                         byline)
+    meta["og_type"] = "article"
+    (DIST / "essay.html").write_text(page(meta, body, "why", "essay.html"))
 
     print("built", len(list(DIST.glob("*.html"))), "pages into", DIST)
 
