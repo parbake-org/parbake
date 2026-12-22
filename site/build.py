@@ -156,6 +156,20 @@ def main():
     meta["og_type"] = "article"
     (DIST / "essay.html").write_text(page(meta, body, "why", "essay.html"))
 
+    # Search-engine and AI-crawler files: every crawler is welcome, and the sitemap lists every page.
+    import datetime
+    today = datetime.date.today().isoformat()
+    urls = sorted(p.name for p in DIST.glob("*.html") if p.name != "404.html")
+    urls.remove("index.html")
+    entries = [("https://parbake.org/", "1.0")] + [(f"https://parbake.org/{u}", "0.8") for u in urls]
+    sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sitemap += [f"  <url><loc>{loc}</loc><lastmod>{today}</lastmod><priority>{pr}</priority></url>"
+                for loc, pr in entries]
+    sitemap.append("</urlset>")
+    (DIST / "sitemap.xml").write_text("\n".join(sitemap) + "\n")
+    (DIST / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: https://parbake.org/sitemap.xml\n")
+
     print("built", len(list(DIST.glob("*.html"))), "pages into", DIST)
 
 

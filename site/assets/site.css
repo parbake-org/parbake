@@ -32,6 +32,7 @@ pre{background:var(--tray);color:#f5e9d6;padding:16px 18px;border-radius:10px;fo
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 .draft{background:var(--accent);color:var(--accent-ink);text-align:center;font-size:14px;padding:6px 16px}
+.draft a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .top{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
 @media(min-width:900px){.top{position:sticky;top:0;z-index:5}}
 .brand{display:flex;align-items:center;gap:8px;font-size:24px;color:var(--ink);text-decoration:none;flex:none}

@@ -11,7 +11,7 @@ with AI to fit them exactly. It was created, and is maintained, by **ToolTwist**
 
 > **PB8 · Fit 84% · Finish X days**
 
-Website: **https://parbake.org** (concept preview: version 0.1 is a draft for review).
+Website: **https://parbake.org** (version 0.1, a draft for public comment).
 
 ## What's here
 | Folder | What it is |
