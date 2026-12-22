@@ -6,7 +6,7 @@ This statement appears on every page of the spec site, in the repository README 
 footer of all Parbake materials. Anyone writing or speaking about Parbake on ToolTwist's
 behalf identifies themselves as being from ToolTwist.
 
-**Spec maintainer:** Philip Callender, ToolTwist
+**Spec maintainer:** Philip Callender, CEO of ToolTwist
 
 ## Licences
 - Specification text: **CC BY 4.0**. Anyone may copy, adapt and build on it, with attribution.

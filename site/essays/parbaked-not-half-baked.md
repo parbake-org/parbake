@@ -88,4 +88,4 @@ If you build business software, publish your journeys and your gaps, and let you
 
 Parbaked, not half-baked. The [specification](spec.html), the [skills](skills.html) and the [way to comment](https://github.com/parbake-org/parbake) are all open.
 
-*Philip Callender created Parbake and maintains the specification. He works at ToolTwist, which owns and runs WBSP, a software catalogue that plans to adopt the standard.*
+*Philip Callender created Parbake and maintains the specification. He is CEO of ToolTwist, which owns and runs WBSP, a software catalogue that plans to adopt the standard.*

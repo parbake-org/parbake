@@ -146,7 +146,7 @@ def main():
         (DIST / name).write_text(page(meta, body, "spec" if name != "governance.html" else "about", name))
 
     # The founding essay: Markdown in site/essays/, with a byline under the title.
-    byline = ('<p class="note">By Philip Callender, ToolTwist · 22 December 2026 · '
+    byline = ('<p class="note">By Philip Callender, CEO of ToolTwist · 22 December 2026 · '
               'First published at parbake.org</p>')
     meta, body = md_page(SITE / "essays/parbaked-not-half-baked.md",
                          "Parbaked, not half-baked: the case for unfinished software",
