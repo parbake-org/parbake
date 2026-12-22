@@ -5,7 +5,7 @@
 The name comes from par-baking: bakeries bake bread about 80% of the way and shops finish it in their own ovens. Par-baked means made on purpose to be finished elsewhere, not half-baked.
 
 ## Run it yourself
-The Parbake Skills (score a package on the ten points) and the Parbake Fit Skills (fit score and finish estimate) are free, open-source (Apache-2.0) AI skills in the Agent Skills format. They run on the user's own machine, inside their own AI agent, and evaluate only the packages they are given. They never search for, rank or recommend products. A self-run result is an estimate, not a credential.
+The Parbake Skills (score a package on the ten points) and the Parbake Fit Skills (fit score and finish estimate) are free, open-source (Apache-2.0) AI skills in the Agent Skills format. They run on the user's own machine, inside their own AI agent, and evaluate only the packages they are given. They never search for, rank or recommend products. A self-run result is an estimate, not a credential. Install in Claude Code with "/plugin marketplace add parbake-org/parbake" then "/plugin install parbake@parbake"; zips for the Claude apps are at https://github.com/parbake-org/parbake/releases; source at https://github.com/parbake-org/parbake.
 
 ## Who scored a level
 Every public Parbake Level must say who scored it. An "accredited Parbake Level" was scored by an independent Parbake Accredited Assessor and is recorded in the public registry; its badge names the assessor. Any level a vendor scored itself must be labelled "self-assessed".

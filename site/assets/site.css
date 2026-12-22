@@ -158,3 +158,4 @@ select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);b
 .badge.acc .who{background:var(--accent);color:var(--accent-ink)}
 .badges{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 @media (max-width:560px){.badge{font-size:12px}.badge b,.badge em,.badge .who{padding:6px 7px}.badge .segs i{width:5px}}
+.card pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}

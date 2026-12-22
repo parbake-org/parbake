@@ -5,7 +5,7 @@
       <h1>Run it yourself</h1>
       <p class="lead">Two free sets of AI skills put Parbake to work on your own machine, with the AI you already use. No account, no upload to us, no fee.</p>
       <div class="cta">
-        <a class="btn" href="#install">How to install</a>
+        <a class="btn" href="#get">How to install</a>
         <a class="btn alt" href="#advertise">Advertising a level?</a>
       </div>
     </div>
@@ -46,7 +46,34 @@
       <div class="step"><p class="who">Ask your AI</p><h3>Run it</h3><p>“Assess this package with Parbake,” or “Check how well these packages fit us.”</p></div>
       <div class="step"><p class="who">Yours to keep</p><h3>Read the report</h3><p>Every judgement cites its evidence, so you can check it or challenge it.</p></div>
     </div>
-    <p class="note">The skills use the open Agent Skills format. Downloads and install commands open at launch.</p>
+    <p class="note">The skills use the open Agent Skills format. Version 0.1 is an early draft for review.</p>
+  </div>
+</section>
+
+<section class="band" id="get">
+  <div class="wrap">
+    <h2>Install</h2>
+    <div class="cards">
+      <div class="card">
+        <p class="who">Claude Code</p>
+        <h3>Add the plugin</h3>
+        <div class="copyrow"><button class="copy" type="button" data-copy="#cc-install">Copy</button></div>
+<pre id="cc-install">/plugin marketplace add parbake-org/parbake
+/plugin install parbake@parbake</pre>
+      </div>
+      <div class="card">
+        <p class="who">Claude apps</p>
+        <h3>Upload the zips</h3>
+        <p>Download the three zips from the <a href="https://github.com/parbake-org/parbake/releases">latest release</a>, then upload each one under Settings → Capabilities → Skills.</p>
+      </div>
+      <div class="card">
+        <p class="who">Other AI agents</p>
+        <h3>Copy the folders</h3>
+        <p>Any agent that reads <code>SKILL.md</code> files can use them. Unzip them, or copy the folders from <a href="https://github.com/parbake-org/parbake/tree/main/parbake-skills/skills">the repository</a>, into your agent’s skills folder.</p>
+      </div>
+    </div>
+    <p style="margin-top:24px">Then ask your AI, for example: “Do a Parbake assessment of this package,” or “Interview me, then check how well these three packages fit us.”</p>
+    <p class="note">Open source under Apache-2.0. Source, issues and suggestions: <a href="https://github.com/parbake-org/parbake">github.com/parbake-org/parbake</a>.</p>
   </div>
 </section>
 
