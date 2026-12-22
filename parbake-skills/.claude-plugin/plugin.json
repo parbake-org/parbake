@@ -1,0 +1,19 @@
+{
+  "name": "parbake",
+  "version": "0.1.0",
+  "description": "The Parbake Skills and Parbake Fit Skills, run on your own machine with your own AI: assess a business software package you supply on the ten-point Parbake scale, match packages to your own requirements (fit and finish estimate), and publish your own parbake.yaml. Parbake is an open standard created and maintained by ToolTwist.",
+  "author": {
+    "name": "ToolTwist",
+    "url": "https://parbake.org"
+  },
+  "homepage": "https://parbake.org",
+  "license": "Apache-2.0",
+  "keywords": [
+    "parbake",
+    "software evaluation",
+    "vendor assessment",
+    "fit-gap",
+    "production readiness",
+    "user journeys"
+  ]
+}

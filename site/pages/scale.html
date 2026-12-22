@@ -1,0 +1,56 @@
+<!-- {"title": "The Parbake scale", "description": "The ten Parbake points — Journeys, Proven, Tested, Deployable, Secured, Performant, Operable, Documented, Finishable, Compliant — and how the Parbake Level is counted.", "nav": "scale"} -->
+<section class="band field">
+  <div class="wrap explorer">
+    <div>
+      {{tray:interactive}}
+      <p class="tray-cap"><span>Tap a roll to bake it or take it out of the oven.</span><span>Example package</span></p>
+    </div>
+    <div class="readout">
+      <h1>The Parbake scale</h1>
+      <p class="big" id="level">PB8</p>
+      <p class="lead">The Parbake Level is simply how many of the ten points a package meets. The points are independent, so they can be met in any order.</p>
+      <p><span class="badge" aria-label="Badge preview"><b>Parbake</b><span class="segs" id="segs"></span><em id="badge-n">8/10</em></span></p>
+      <p id="missing" class="muted"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>The ten points</h2>
+    <p class="lead">Each point is met or not met, based on evidence that a person or tool can check. There are no half-points and no opinions.</p>
+    {{points}}
+    <p class="note">Full evidence requirements are in the <a href="spec.html">specification</a>.</p>
+  </div>
+</section>
+
+<section class="band field">
+  <div class="wrap cols">
+    <div>
+      <h2>Quality, not quantity</h2>
+      <p>The level says <strong>how well the package was baked</strong>, not how much of it was baked. A PB10 package can still be deliberately 85% complete. Whether it covers <em>your</em> needs is measured separately, by <a href="fit.html">Fit</a>.</p>
+      <p><strong>Finishable</strong> is the point that belongs to the AI era. It asks whether an AI agent, following only the repository’s own guidance, can safely customise the software without breaking it.</p>
+    </div>
+    <div>
+      <h2>How much to trust a level</h2>
+      <div class="tbl"><table class="stack">
+        <thead><tr><th>Tier</th><th>Who checked the evidence</th><th>Shown publicly as</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Declared</strong></td><td>The publisher, with evidence linked in <code>parbake.yaml</code>.</td><td>Self-assessed</td></tr>
+          <tr><td><strong>Scanned</strong></td><td>The open-source reference scanner, run by the publisher.</td><td>Self-assessed</td></tr>
+          <tr><td><strong>Attested</strong></td><td>A Parbake Accredited Assessor, recorded in the public registry.</td><td>Accredited, naming the assessor</td></tr>
+        </tbody>
+      </table></div>
+      <p>Evidence lapses after 180 days or at a new major version, so levels stay current.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap narrow">
+    <h2>When you can’t see inside</h2>
+    <p>Buyers often assess products whose code they can’t see. In that case Parbake asks for honesty rather than a guess, and gives the level as a range:</p>
+    <p class="headline">PB 5–8 (est.) · 2 verified</p>
+    <p>That reads: five points are met on the evidence available, three are unknown, and two of the five were verified first-hand. Marketing claims never count as evidence.</p>
+  </div>
+</section>

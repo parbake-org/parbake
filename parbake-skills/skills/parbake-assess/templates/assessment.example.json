@@ -1,0 +1,36 @@
+{
+  "parbake_assessment": "0.1",
+  "product": {
+    "name": "ExampleHR",
+    "vendor": "Example Ltd",
+    "version": "3.2",
+    "url": "https://example.org/examplehr",
+    "repository": null,
+    "delivery": "saas",
+    "licence": "proprietary"
+  },
+  "assessed_by": "Acme Corp procurement (using parbake-assess)",
+  "date": "2026-12-22",
+  "access": "public",
+  "publisher_manifest": { "present": false, "claimed_level": null, "claims": {} },
+  "points": {
+    "journeys":   { "result": "unknown", "basis": "indicated", "evidence": [{ "source": "https://help.example.org", "note": "Help centre organised by role, no acceptance criteria", "date": "2026-12-22" }], "notes": "Tasks are documented per role, but not as specified journeys." },
+    "proven":     { "result": "unknown", "basis": "none", "evidence": [], "notes": "No public information about automated testing." },
+    "tested":     { "result": "unknown", "basis": "none", "evidence": [], "notes": "Closed source; nothing published." },
+    "deployable": { "result": "not_met", "basis": "verified", "evidence": [{ "source": "https://example.org/pricing", "note": "Hosted only; no self-host option", "date": "2026-12-22" }], "notes": "Hosted-only SaaS." },
+    "secured":    { "result": "met", "basis": "indicated", "evidence": [{ "source": "https://example.org/trust", "note": "SOC 2 Type II report dated 2026-08", "date": "2026-08-15" }], "notes": "Independent audit; scans not directly visible." },
+    "performant": { "result": "unknown", "basis": "none", "evidence": [], "notes": "Only marketing claims." },
+    "operable":   { "result": "met", "basis": "indicated", "evidence": [{ "source": "https://status.example.org", "note": "12 months of history, 99.95%", "date": "2026-12-22" }], "notes": "Operated by the vendor; buyer cannot operate it." },
+    "documented": { "result": "unknown", "basis": "indicated", "evidence": [{ "source": "https://docs.example.org", "note": "User + admin + API docs; no architecture overview", "date": "2026-12-22" }], "notes": "Architecture overview not public." },
+    "finishable": { "result": "not_met", "basis": "verified", "evidence": [{ "source": "https://example.org", "note": "Closed source", "date": "2026-12-22" }], "notes": "Closed source; customisable only through its REST API." },
+    "compliant":  { "result": "unknown", "basis": "indicated", "evidence": [{ "source": "https://example.org/privacy", "note": "Privacy policy + DPA; no VPAT found", "date": "2026-12-22" }], "notes": "Accessibility conformance unknown." }
+  },
+  "journeys": [
+    { "id": "J-REQUEST-LEAVE", "title": "Request leave", "actor": "Employee", "goal": "Ask for time off", "priority": "core", "source": "https://help.example.org/leave/request" },
+    { "id": "J-APPROVE-LEAVE", "title": "Approve leave", "actor": "Manager", "goal": "Decide on team requests", "priority": "core", "source": "https://help.example.org/leave/approve" }
+  ],
+  "settle_unknowns": [
+    "Ask the vendor for a summary of automated test coverage and e2e testing",
+    "Ask for a VPAT/ACR and published performance benchmarks"
+  ]
+}

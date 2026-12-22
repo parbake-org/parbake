@@ -1,0 +1,89 @@
+# Illustrative example only — a fictional leave-management package.
+parbake: "0.1"
+
+package:
+  name: LeaveDesk
+  version: 1.4.0
+  summary: Leave requests, approvals and balances for organisations of 20–2,000 staff.
+  domain: HR / leave management
+  roles: [Employee, Manager, HR Administrator]
+  licence: Apache-2.0
+  repository: https://example.org/leavedesk
+  demo: https://demo.example.org/leavedesk
+  publisher: Example Pty Ltd
+  stack: [Next.js, PostgreSQL]
+  size_kloc: 18
+
+points:
+  journeys:   { met: true,  tier: scanned }
+  proven:     { met: true,  tier: scanned,  evidence: [{ kind: test-report, ref: ci/artifacts/e2e.json, date: "2026-12-10", commit: 3f9a1c2 }] }
+  tested:     { met: true,  tier: scanned,  evidence: [{ kind: coverage, ref: ci/artifacts/coverage.json, date: "2026-12-10", note: "71% lines" }] }
+  deployable: { met: true,  tier: scanned }
+  secured:    { met: true,  tier: scanned,  evidence: [{ kind: sca, ref: ci/artifacts/sca.json, date: "2026-12-10" }, { kind: dast, ref: ci/artifacts/zap.json, date: "2026-12-10" }] }
+  performant: { met: false, tier: declared }
+  operable:   { met: true,  tier: declared, evidence: [{ kind: restore-log, ref: docs/ops/restore-test-2026-11.md, date: "2026-11-28" }] }
+  documented: { met: true,  tier: declared }
+  finishable: { met: true,  tier: declared, evidence: [{ kind: finish-trial, ref: docs/finish-trial/rebrand-2026-12.md, date: "2026-12-05" }] }
+  compliant:  { met: false, tier: declared }
+# => Parbake 8 (PB8 · Declared, because the lowest tier among met points is Declared)
+
+performance_targets: { concurrent_users: 500, p95_ms: 800, data_volume: "2,000 employees, 5 years of history" }
+
+journeys:
+  - id: J-REQUEST-LEAVE
+    title: Request leave
+    actor: Employee
+    goal: Ask for time off and know whether it is approved
+    priority: core
+    steps:
+      - Open "My leave"
+      - Choose leave type and dates
+      - See remaining balance before submitting
+      - Submit request
+    acceptance:
+      - Request appears as Pending for the employee and their manager
+      - Balance shown excludes public holidays and weekends
+    test: e2e/request-leave.spec.ts
+    docs: docs/user/request-leave.md
+    extends: [leave-types, approval-workflow]
+
+  - id: J-APPROVE-LEAVE
+    title: Approve or decline leave
+    actor: Manager
+    goal: Decide on team leave requests quickly
+    priority: core
+    steps: [Open approvals queue, Review clashes with team calendar, Approve or decline with comment]
+    acceptance: [Employee is notified, Balance updates on approval]
+    test: e2e/approve-leave.spec.ts
+    docs: docs/user/approve-leave.md
+    extends: [approval-workflow]
+
+  - id: J-CONFIGURE-POLICY
+    title: Configure leave policy
+    actor: HR Administrator
+    goal: Set leave types, accrual rules and public holidays
+    priority: core
+    steps: [Open settings, Define leave types and accrual, Load public holiday calendar]
+    acceptance: [New accrual rule applies from the next pay period]
+    test: e2e/configure-policy.spec.ts
+    docs: docs/admin/policy.md
+    extends: [leave-types]
+
+extension_points:
+  - { id: theme,             kind: branding,      description: "Logo, colours, typography, email templates", location: src/theme/ }
+  - { id: settings,          kind: configuration, description: "Environment and tenant settings",           location: .env.example }
+  - { id: leave-types,       kind: data-model,    description: "Add leave types and accrual rules",          location: src/modules/leave-types/ }
+  - { id: approval-workflow, kind: workflow,      description: "Approval chains (single, multi-level)",      location: src/modules/approvals/ }
+  - { id: payroll-export,    kind: integration,   description: "Adapter interface for payroll systems",      location: src/integrations/payroll/ }
+
+unbaked:
+  - title: Payroll system integrations
+    reason: Every payroll system differs; an adapter interface is provided instead
+    suggested_extension_point: payroll-export
+  - title: Country-specific statutory leave rules
+    reason: Varies by jurisdiction; configure or extend per customer
+    suggested_extension_point: leave-types
+
+finish:
+  agent_instructions: AGENTS.md
+  customisation_guide: docs/customising.md

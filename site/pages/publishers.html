@@ -1,0 +1,80 @@
+<!-- {"title": "For publishers", "description": "How software publishers declare a package parbaked with parbake.yaml, display a Parbake badge, and raise their Parbake Level.", "nav": "publishers"} -->
+<section class="band field">
+  <div class="wrap hero">
+    <div>
+      <h1>For publishers</h1>
+      <p class="lead">Build it to 85%, build it well, and say so in a way buyers can check. A single file in your repository makes your package parbaked. An independent assessor makes your level something you can advertise.</p>
+      <div class="badges"><span class="badge acc" aria-label="Example badge: Parbake 8 of 10, accredited by Example Assurance Ltd"><b>Parbake</b><span class="segs"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><em>8/10</em><span class="who">Accredited · Example Assurance Ltd</span></span></div>
+      <p class="note">Example badge. The assessor shown is fictional.</p>
+    </div>
+    <div>
+      <div class="copyrow"><button class="copy" type="button" data-copy="#yaml">Copy</button></div>
+<pre id="yaml">parbake: "0.1"
+package:
+  name: LeaveDesk
+  domain: HR / leave management
+  roles: [Employee, Manager, HR Administrator]
+  licence: Apache-2.0
+journeys:
+  - id: J-REQUEST-LEAVE
+    title: Request leave
+    actor: Employee
+    priority: core
+    steps: [Choose dates, See balance, Submit]
+    acceptance: [Manager sees it as Pending]
+    test: e2e/request-leave.spec.ts
+extension_points:
+  - { id: theme, kind: branding, location: src/theme/ }
+unbaked:
+  - title: Payroll integrations
+    reason: Every payroll system differs
+points:
+  secured: { met: true, tier: scanned }</pre>
+      <p class="note">Shortened, fictional example</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>What the manifest says about you</h2>
+    <div class="cards">
+      <div class="card"><h3>Your journeys</h3><p>Each task each role can do, with acceptance criteria. Buyers’ fit tools read them directly, so you are compared on what your software really does.</p></div>
+      <div class="card"><h3>Where to customise</h3><p>Declared extension points show buyers, and their AI, exactly where finishing work belongs.</p></div>
+      <div class="card"><h3>What you left unbaked</h3><p>Listing what you deliberately left for the customer is honest, and it builds trust. It is the opposite of a hidden gap.</p></div>
+      <div class="card"><h3>Your level</h3><p>Claims for each of the ten points, each with linked evidence. Claim only what you can show: buyers’ assessments will check.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ink">
+  <div class="wrap cols">
+    <div>
+      <h2>1. Check yourself, free</h2>
+      <p>Run the <a href="skills.html">Parbake Skills</a> on your own machine, with your own AI. The manifest skill inspects your repository, drafts your manifest with you, and writes a to-do list ordered by value to buyers per hour of work.</p>
+      <p><strong>Finishable</strong> is usually the cheapest point to win: agent instructions, declared extension points, a customisation guide, and one recorded trial of an AI agent rebranding your app.</p>
+    </div>
+    <div>
+      <h2>2. Advertise an accredited level</h2>
+      <p>A score you produce yourself is your word. To advertise an <strong>accredited Parbake Level</strong>, have a <a href="accreditation.html">Parbake Accredited Assessor</a> score your package. The assessor verifies the evidence first-hand and records the credential in the public registry.</p>
+      <p>Your badge then names the assessor and is served from the registry, so buyers can see you didn’t score yourself, and the badge can’t be copied or faked.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>Two badges, never confused</h2>
+      <p class="lead">Every public Parbake Level says who scored it.</p>
+      <p><strong>Accredited</strong> names the independent assessor and links to the registry record. Only a level on a current credential may be shown this way.</p>
+      <p><strong>Self-assessed</strong> is any level you scored yourself, with or without the skills or a scanner. You may show it, on your site, in your README or in a tender, but the label must sit next to the number.</p>
+      <p>Calling a self-assessed level accredited, certified or attested breaks the standard, and the name may not be used that way.</p>
+    </div>
+    <div class="badges" style="align-self:center">
+      <span class="badge acc" aria-label="Example badge: Parbake 8 of 10, accredited by Example Assurance Ltd"><b>Parbake</b><span class="segs"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><em>8/10</em><span class="who">Accredited · Example Assurance Ltd</span></span>
+      <span class="badge" aria-label="Example badge: Parbake 7 of 10, self-assessed"><b>Parbake</b><span class="segs"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i></span><em>7/10</em><span class="who">Self-assessed</span></span>
+      <p class="note">Example badges. The assessor shown is fictional.</p>
+    </div>
+  </div>
+</section>

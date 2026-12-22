@@ -1,0 +1,76 @@
+<!-- {"title": "Fit and finish", "description": "Parbake Fit: how an organisation's required user journeys are matched against a software package to give a fit score and a finish-effort estimate.", "nav": "fit"} -->
+<section class="band field">
+  <div class="wrap">
+    <h1>Fit and finish</h1>
+    <p class="lead">A Parbake Level tells you how well a package is built. Fit tells you how close it is to <em>your</em> business, and Finish tells you what closing the gap will take.</p>
+    <div class="steps">
+      <div class="step"><p class="who">You and your AI</p><h3>Interview</h3><p>An interactive interview captures who will use the system and what each role needs to get done, as user journeys marked must, should or nice.</p></div>
+      <div class="step"><p class="who">Your AI</p><h3>Match</h3><p>Each journey is matched against the package’s own journeys: covered, adapt, gap or conflict, with a reason you can challenge.</p></div>
+      <div class="step"><p class="who">The method</p><h3>Score</h3><p>Fit is coverage weighted by priority. Any conflict with a must-have blocks the package, whatever its score.</p></div>
+      <div class="step"><p class="who">Your AI agent</p><h3>Finish</h3><p>The report becomes a work order: the adapt and gap items, written as tasks an AI coding agent can carry out.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Try it</h2>
+    <p>Change how each requirement matches, or its priority, and watch the result move. This uses the Parbake Fit v0.1 formulas on a fictional leave-management package rated PB8.</p>
+    <div id="fit-demo">
+      <div class="tbl"><table class="stack">
+        <thead><tr><th>Requirement</th><th>Priority</th><th>Match</th><th>Size if work</th></tr></thead>
+        <tbody>
+          <tr data-id="J-R01" data-size="S"><td>Employee requests leave</td>
+            <td><select class="pr" id="pr1" aria-label="Priority"><option value="must" selected>Must</option><option value="should">Should</option><option value="nice">Nice</option></select></td>
+            <td><select class="cls" id="cl1" aria-label="Match"><option value="covered" selected>Covered</option><option value="adapt">Adapt</option><option value="gap">Gap</option><option value="conflict">Conflict</option></select></td><td>S</td></tr>
+          <tr data-id="J-R02" data-size="S"><td>Two-level approval for long leave</td>
+            <td><select class="pr" id="pr2" aria-label="Priority"><option value="must" selected>Must</option><option value="should">Should</option><option value="nice">Nice</option></select></td>
+            <td><select class="cls" id="cl2" aria-label="Match"><option value="covered">Covered</option><option value="adapt" selected>Adapt</option><option value="gap">Gap</option><option value="conflict">Conflict</option></select></td><td>S</td></tr>
+          <tr data-id="J-R03" data-size="M"><td>Export leave to the payroll system</td>
+            <td><select class="pr" id="pr3" aria-label="Priority"><option value="must" selected>Must</option><option value="should">Should</option><option value="nice">Nice</option></select></td>
+            <td><select class="cls" id="cl3" aria-label="Match"><option value="covered">Covered</option><option value="adapt">Adapt</option><option value="gap" selected>Gap</option><option value="conflict">Conflict</option></select></td><td>M</td></tr>
+          <tr data-id="J-R04" data-size="S"><td>Team leave calendar</td>
+            <td><select class="pr" id="pr4" aria-label="Priority"><option value="must">Must</option><option value="should" selected>Should</option><option value="nice">Nice</option></select></td>
+            <td><select class="cls" id="cl4" aria-label="Match"><option value="covered" selected>Covered</option><option value="adapt">Adapt</option><option value="gap">Gap</option><option value="conflict">Conflict</option></select></td><td>S</td></tr>
+          <tr data-id="J-R05" data-size="S"><td>Pay in several currencies</td>
+            <td><select class="pr" id="pr5" aria-label="Priority"><option value="must">Must</option><option value="should">Should</option><option value="nice" selected>Nice</option></select></td>
+            <td><select class="cls" id="cl5" aria-label="Match"><option value="covered">Covered</option><option value="adapt">Adapt</option><option value="gap" selected>Gap</option><option value="conflict">Conflict</option></select></td><td>S</td></tr>
+        </tbody>
+      </table></div>
+      <div class="result">
+        <div><span>Fit</span><strong id="r-fit"></strong></div>
+        <div><span>Must-haves covered or adaptable</span><strong id="r-must"></strong></div>
+        <div><span>Finish estimate</span><strong id="r-finish"></strong></div>
+        <div><span>Blocked by a conflict</span><strong id="r-blocked"></strong></div>
+      </div>
+      <p class="headline" id="r-line"></p>
+      <p class="note">Fictional example. The package already meets the buyer’s target points, so there is no level debt here.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band field">
+  <div class="wrap cols">
+    <div>
+      <h2>How the score works</h2>
+      <div class="tbl"><table class="stack">
+        <thead><tr><th>Match</th><th>Meaning</th><th>Credit</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Covered</strong></td><td>Works as-is, or with configuration only</td><td>100%</td></tr>
+          <tr><td><strong>Adapt</strong></td><td>Something close exists; a small change finishes it</td><td>75%</td></tr>
+          <tr><td><strong>Gap</strong></td><td>Nothing equivalent; it must be built</td><td>0</td></tr>
+          <tr><td><strong>Conflict</strong></td><td>The package works against the need</td><td>0, and blocks if a must-have</td></tr>
+        </tbody>
+      </table></div>
+      <p>Must counts three times, should twice and nice once.</p>
+    </div>
+    <div>
+      <h2>How the finish is estimated</h2>
+      <p>Each adapt or gap item is sized from extra-small to extra-large, and each size has a range in person-days with AI assistance. On top of that, Parbake Fit adds:</p>
+      <p><strong>25% uplift</strong>, so new code carries the same tests and documentation as the rest.<br>
+      <strong>Branding and configuration</strong>, half a day to two days.<br>
+      <strong>Level debt</strong> for any target point the package doesn’t yet meet, scaled by codebase size.</p>
+      <p>The result is always a range with a stated confidence, never a single number. The ranges will be recalibrated against real finishes. <a href="spec-fit.html">Read the method</a>.</p>
+    </div>
+  </div>
+</section>

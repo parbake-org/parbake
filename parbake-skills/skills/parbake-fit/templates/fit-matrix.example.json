@@ -1,0 +1,45 @@
+{
+  "parbake_fit": "0.1",
+  "organisation": "Acme Logistics (120 staff)",
+  "date": "2026-12-22",
+  "requirements": [
+    { "id": "J-R01", "title": "Request leave", "actor": "Employee", "priority": "must" },
+    { "id": "J-R02", "title": "Approve leave (two-level over 5 days)", "actor": "Manager", "priority": "must" },
+    { "id": "J-R03", "title": "Export leave to payroll (Xero)", "actor": "HR Administrator", "priority": "must" },
+    { "id": "J-R04", "title": "Team leave calendar", "actor": "Manager", "priority": "should" },
+    { "id": "J-R05", "title": "Leave in multiple currencies of pay", "actor": "HR Administrator", "priority": "nice" }
+  ],
+  "target_points": ["secured", "operable", "proven", "documented"],
+  "products": [
+    {
+      "name": "LeaveDesk 1.4",
+      "level": "PB8",
+      "size_kloc": 18,
+      "points_not_met": ["performant", "compliant"],
+      "points_unknown": [],
+      "confidence": "medium",
+      "matches": [
+        { "req": "J-R01", "class": "covered", "matched": ["J-REQUEST-LEAVE"], "rationale": "Same journey, same rules." },
+        { "req": "J-R02", "class": "adapt", "size": "S", "matched": ["J-APPROVE-LEAVE"], "rationale": "Single-level approval; approval-workflow extension point supports multi-level." },
+        { "req": "J-R03", "class": "gap", "size": "M", "matched": [], "rationale": "Payroll is unbaked; adapter interface exists, Xero adapter must be built." },
+        { "req": "J-R04", "class": "covered", "matched": ["J-APPROVE-LEAVE"], "rationale": "Clash view shows team calendar." },
+        { "req": "J-R05", "class": "gap", "size": "S", "matched": [], "rationale": "Not supported; no conflict.", "verify_in_demo": true }
+      ]
+    },
+    {
+      "name": "ExampleHR 3.2 (SaaS)",
+      "level": "PB 2–8 (est.)",
+      "size_kloc": null,
+      "points_not_met": ["deployable", "finishable"],
+      "points_unknown": ["journeys", "proven", "tested", "performant", "documented", "compliant"],
+      "confidence": "low",
+      "matches": [
+        { "req": "J-R01", "class": "covered", "matched": ["J-REQUEST-LEAVE"], "rationale": "Documented in help centre." },
+        { "req": "J-R02", "class": "conflict", "size": "M", "matched": ["J-APPROVE-LEAVE"], "rationale": "Approval is fixed single-level and the product is closed source.", "verify_in_demo": true },
+        { "req": "J-R03", "class": "covered", "matched": [], "rationale": "Native Xero integration listed in docs." },
+        { "req": "J-R04", "class": "covered", "matched": [], "rationale": "Team calendar feature documented." },
+        { "req": "J-R05", "class": "gap", "size": "M", "matched": [], "rationale": "Not mentioned in docs.", "verify_in_demo": true }
+      ]
+    }
+  ]
+}

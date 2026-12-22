@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://parbake.org/schema/0.1/parbake.schema.json",
+  "title": "Parbake manifest (parbake.yaml)",
+  "description": "Declares a parbaked package: what it is, its user journeys, extension points, deliberate omissions and Parbake point claims. Spec v0.1.",
+  "type": "object",
+  "required": ["parbake", "package", "journeys"],
+  "additionalProperties": false,
+  "$defs": {
+    "pointId": {
+      "enum": ["journeys", "proven", "tested", "deployable", "secured", "performant", "operable", "documented", "finishable", "compliant"]
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["kind", "ref"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "type": "string", "description": "e.g. test-report, coverage, sast, sca, secrets, container-scan, dast, load-test, restore-log, sbom, a11y, doc, finish-trial, review" },
+        "ref": { "type": "string", "description": "Repo path or URL" },
+        "date": { "type": "string", "format": "date" },
+        "commit": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "required": ["met", "tier"],
+      "additionalProperties": false,
+      "properties": {
+        "met": { "type": "boolean" },
+        "tier": { "enum": ["declared", "scanned", "attested"] },
+        "attested_by": { "type": "string", "description": "Required when tier is attested; must be independent of the publisher" },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } }
+      },
+      "if": { "properties": { "tier": { "const": "attested" } } },
+      "then": { "required": ["attested_by"] }
+    },
+    "journey": {
+      "type": "object",
+      "required": ["id", "title", "actor", "goal", "priority", "steps", "acceptance"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^J-[A-Z0-9-]+$" },
+        "title": { "type": "string" },
+        "actor": { "type": "string", "description": "Must be one of package.roles" },
+        "goal": { "type": "string" },
+        "priority": { "enum": ["core", "supporting"] },
+        "steps": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "acceptance": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "test": { "type": "string", "description": "Path to the end-to-end test that proves this journey" },
+        "docs": { "type": "string", "description": "Path to the user-guide section for this journey" },
+        "extends": { "type": "array", "items": { "type": "string" }, "description": "Extension point ids this journey is commonly customised through" }
+      }
+    }
+  },
+  "properties": {
+    "parbake": { "const": "0.1", "description": "Spec version this manifest conforms to" },
+    "package": {
+      "type": "object",
+      "required": ["name", "version", "summary", "domain", "roles", "licence", "repository"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "summary": { "type": "string" },
+        "domain": { "type": "string", "description": "Business domain, e.g. 'HR / leave management'" },
+        "roles": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "licence": { "type": "string", "description": "SPDX identifier" },
+        "repository": { "type": "string" },
+        "homepage": { "type": "string" },
+        "demo": { "type": "string" },
+        "publisher": { "type": "string" },
+        "stack": { "type": "array", "items": { "type": "string" } },
+        "size_kloc": { "type": "number", "description": "Application source size in thousands of lines (used by Parbake Fit)" }
+      }
+    },
+    "points": {
+      "type": "object",
+      "description": "Claims per Parbake point. Level = count of points with met: true.",
+      "propertyNames": { "$ref": "#/$defs/pointId" },
+      "additionalProperties": { "$ref": "#/$defs/claim" }
+    },
+    "performance_targets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "concurrent_users": { "type": "integer" },
+        "p95_ms": { "type": "integer" },
+        "data_volume": { "type": "string" }
+      }
+    },
+    "journeys": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/journey" } },
+    "extension_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "description", "location"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "enum": ["branding", "configuration", "module", "workflow", "integration", "data-model", "ui"] },
+          "description": { "type": "string" },
+          "location": { "type": "string" }
+        }
+      }
+    },
+    "unbaked": {
+      "type": "array",
+      "description": "Capabilities deliberately left for the finish",
+      "items": {
+        "type": "object",
+        "required": ["title", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string" },
+          "reason": { "type": "string" },
+          "suggested_extension_point": { "type": "string" }
+        }
+      }
+    },
+    "finish": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "agent_instructions": { "type": "string" },
+        "customisation_guide": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# Parbake
+
+> Parbake is an open standard, created and maintained by ToolTwist, for parbaked software: business and web applications built deliberately to about 80–90% of what any one customer needs, at production quality, so that each customer can finish them, usually with AI, to fit exactly. The Parbake Level (written "PB8") counts how many of ten production-quality points a package meets. Parbake Fit scores how well a package matches an organisation's required user journeys and estimates the work to finish it.
+
+The name comes from par-baking: bakeries bake bread about 80% of the way and shops finish it in their own ovens. Par-baked means made on purpose to be finished elsewhere, not half-baked.
+
+## Run it yourself
+The Parbake Skills (score a package on the ten points) and the Parbake Fit Skills (fit score and finish estimate) are free, open-source (Apache-2.0) AI skills in the Agent Skills format. They run on the user's own machine, inside their own AI agent, and evaluate only the packages they are given. They never search for, rank or recommend products. A self-run result is an estimate, not a credential.
+
+## Who scored a level
+Every public Parbake Level must say who scored it. An "accredited Parbake Level" was scored by an independent Parbake Accredited Assessor and is recorded in the public registry; its badge names the assessor. Any level a vendor scored itself must be labelled "self-assessed".
+
+## The ten points
+Journeys, Proven, Tested, Deployable, Secured, Performant, Operable, Documented, Finishable, Compliant.
+
+## Pages
+- [The Parbake scale](scale.html): the ten points and how the level is counted
+- [Fit and finish](fit.html): matching journeys, the fit score and the finish estimate
+- [Run it yourself](skills.html): the Parbake Skills and Parbake Fit Skills, run locally with your own AI
+- [Specification v0.1](spec.html)
+- [Parbake Fit v0.1](spec-fit.html)
+- [Accredited assessment](accreditation.html): Parbake Accredited Assessors and Parbake Attested credentials
+- [FAQ](faq.html)
+- [Governance](governance.html)

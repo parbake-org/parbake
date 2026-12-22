@@ -1,0 +1,15 @@
+{
+  "name": "parbake",
+  "description": "Parbake: open-standard skills for assessing, comparing and fitting business software (parbake.org).",
+  "owner": {
+    "name": "ToolTwist",
+    "url": "https://parbake.org"
+  },
+  "plugins": [
+    {
+      "name": "parbake",
+      "source": "./parbake-skills",
+      "description": "Assess, compare and fit business software using the Parbake standard (parbake.org)."
+    }
+  ]
+}
