@@ -7,6 +7,7 @@
     "url": "https://parbake.org"
   },
   "homepage": "https://parbake.org",
+  "repository": "https://github.com/parbake-org/parbake",
   "license": "Apache-2.0",
   "keywords": [
     "parbake",
@@ -15,5 +16,6 @@
     "fit-gap",
     "production readiness",
     "user journeys"
-  ]
+  ],
+  "icon": ".claude-plugin/icon.png"
 }
