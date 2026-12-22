@@ -13,7 +13,7 @@ with AI. Parbake grades how well a package is built (the **Parbake Level**, 0–
 measures how well a package fits your organisation (**Fit**) and how much work is left to
 finish it (**Finish**):
 
-> **PB8 · Fit 84% · Finish 6–10 days**
+> **PB8 · Fit 84% · Finish X days**
 
 ## The skills
 

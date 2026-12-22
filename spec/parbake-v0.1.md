@@ -55,7 +55,7 @@ customer is measured by *Fit*.
 
 The headline summary of a package for a specific buyer is:
 
-> **PB8 · Fit 84% · Finish 6–10 days**
+> **PB8 · Fit 84% · Finish X days**
 
 ## 4. Level calculation
 

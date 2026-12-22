@@ -9,7 +9,7 @@ with AI to fit them exactly. It was created, and is maintained, by **ToolTwist**
 - **Parbake Fit** scores how well a package matches one organisation's user journeys and
   estimates the work to finish it.
 
-> **PB8 · Fit 84% · Finish 6–10 days**
+> **PB8 · Fit 84% · Finish X days**
 
 Website: **https://parbake.org** (concept preview: version 0.1 is a draft for review).
 
