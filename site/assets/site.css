@@ -150,6 +150,7 @@ select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);b
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
 .card h3 a{color:inherit}
 .foot{border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.foot .agents{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
 .brand-f{font-size:22px;color:var(--ink);margin-bottom:.3em}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.cell .roll{transition:transform .15s}button.cell:hover .roll{transform:translateY(-2px)}}

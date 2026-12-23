@@ -22,6 +22,7 @@ finish it (**Finish**):
 | Parbake Skills | `parbake-assess` | Buyers, reviewers | Assesses one product on the ten points (or just one point) from its repository or public information. Gives an honest estimated range, e.g. "PB 5–8 (est.)", and extracts the product's user journeys. |
 | Parbake Fit Skills | `parbake-fit` | Buyers | Interactive interview to capture your required journeys, then matches them across products: fit %, must-have coverage, a finish estimate, and a work order an AI agent can use to finish the software. |
 | Parbake Skills | `parbake-manifest` | Publishers | Writes `parbake.yaml` for your own app, adds a **self-assessed** badge, and lists what to do to raise your level. |
+| Parbake Skills | `parbake-build` | Developers | While your AI agent writes the app, keeps the evidence for each point growing with the code: journeys, e2e tests, docs, accessibility, coverage. Adds a snippet to your `AGENTS.md`/`CLAUDE.md` so every session works towards a high level. |
 
 The ten points: **Journeys · Proven · Tested · Deployable · Secured · Performant · Operable ·
 Documented · Finishable · Compliant.**
@@ -44,6 +45,7 @@ Then ask, for example:
 - "Do a Parbake assessment of <product>."
 - "Which of these three CRMs fits us best? Interview me first."
 - "Make our app parbaked."
+- "As we develop, keep a high Parbake Level."
 
 ## Notes
 - The scripts (`parbake_level.py`, `fit_score.py`) need only Python 3's standard library. The

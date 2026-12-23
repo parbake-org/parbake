@@ -26,6 +26,7 @@
         <h3>Score a package on the ten points</h3>
         <p><strong>Assess</strong> checks any package you are offered, from its repository or from public information. Where the code is out of view you get an honest range, such as <strong>PB 5–8 (est.)</strong>, with every judgement sourced.</p>
         <p><strong>Manifest</strong> is for publishers. It reads your own repository, drafts your <code>parbake.yaml</code>, shows your self-assessed level and lists what would raise it.</p>
+        <p><strong>Build</strong> is for developers. While your AI coding agent writes the app, it keeps the evidence for each point growing with the code, so a high level is not a scramble before release.</p>
       </div>
       <div class="card">
         <p class="who">The Parbake Fit Skills</p>
@@ -64,7 +65,7 @@
       <div class="card">
         <p class="who">Claude apps</p>
         <h3>Upload the zips</h3>
-        <p>Download the three zips from the <a href="https://github.com/parbake-org/parbake/releases">latest release</a>, then upload each one under Settings → Capabilities → Skills.</p>
+        <p>Download the four zips from the <a href="https://github.com/parbake-org/parbake/releases">latest release</a>, then upload each one under Settings → Capabilities → Skills.</p>
       </div>
       <div class="card">
         <p class="who">Other AI agents</p>
@@ -74,6 +75,21 @@
     </div>
     <p style="margin-top:24px">Then ask your AI, for example: “Do a Parbake assessment of this package,” or “Interview me, then check how well these three packages fit us.”</p>
     <p class="note">Open source under Apache-2.0. Source, issues and suggestions: <a href="https://github.com/parbake-org/parbake">github.com/parbake-org/parbake</a>.</p>
+  </div>
+</section>
+
+<section class="band field" id="building">
+  <div class="wrap cols">
+    <div>
+      <h2>Building with an AI coding agent?</h2>
+      <p class="lead">Add these lines to your project’s agent instructions file, such as <code>AGENTS.md</code> or <code>CLAUDE.md</code>.</p>
+      <p>Your agent will then work towards a high Parbake Level in every session, not just the one where you asked. It uses the Build skill if you have installed it. Otherwise it reads <a href="agents.md">parbake.org/agents.md</a>, a plain checklist written for AI agents.</p>
+      <p>A level your agent works out is <strong>self-assessed</strong>, like any other you score yourself.</p>
+    </div>
+    <div class="card">
+      <div class="copyrow"><button class="copy" type="button" data-copy="#agents-snippet">Copy</button></div>
+<pre id="agents-snippet">{{agents-snippet}}</pre>
+    </div>
   </div>
 </section>
 

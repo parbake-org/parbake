@@ -4,7 +4,8 @@
 Pages are HTML fragments in site/pages/ whose first line is a metadata comment:
   <!-- {"title": "...", "description": "...", "nav": "scale"} -->
 Spec pages are generated from the Markdown in ../spec and ../GOVERNANCE.md.
-Placeholders inside fragments: {{tray:interactive}}, {{tray:8}}, {{points}}.
+Placeholders inside fragments: {{tray:interactive}}, {{tray:8}}, {{points}}, {{agents-snippet}}.
+site/agents.md becomes /agents.md, the build guide for AI coding agents (see agents_md()).
 
 Usage: python3 site/build.py   (needs the 'markdown' package for the spec pages)
 """
@@ -98,8 +99,35 @@ def page(meta, body, current, name="index.html"):
                .replace("{{body}}", body))
 
 
+# The build checklist and the agent-instructions snippet live in the parbake-build skill, so the
+# skill, /agents.md and the Run it yourself page always say the same thing.
+BUILD_REFS = ROOT / "parbake-skills/skills/parbake-build/references"
+SPEC = ROOT / "spec/parbake-v0.1.md"
+
+
+def snippet():
+    return (BUILD_REFS / "agents-snippet.md").read_text().strip()
+
+
+def agents_md():
+    """Plain Markdown for AI coding agents: framing + build checklist + spec section 5 verbatim."""
+    spec = SPEC.read_text()
+    m = re.search(r"^## 5\. The ten points\n.*?(^### 1\..*?)(?=^## 6\.)", spec, re.S | re.M)
+    if not m or len(re.findall(r"^### \d+\.", m.group(1), re.M)) != 10:
+        raise SystemExit("agents.md: could not find the ten points in spec section 5")
+    version = re.search(r"parbake-(v[\d.]+)\.md$", SPEC.name).group(1)
+    # Demote the checklist's headings one level so they sit under the page's own title.
+    checklist = re.sub(r"^(#+) ", r"#\1 ", (BUILD_REFS / "build-checklist.md").read_text().strip(), flags=re.M)
+    return ((SITE / "agents.md").read_text()
+            .replace("{{version}}", version)
+            .replace("{{snippet}}", snippet())
+            .replace("{{checklist}}", checklist)
+            .replace("{{points}}", m.group(1).strip()))
+
+
 def render(body):
     body = body.replace("{{points}}", points_cards())
+    body = body.replace("{{agents-snippet}}", html.escape(snippet()))
     return re.sub(r"\{\{tray:(\w+)\}\}", lambda m: tray(m.group(1)), body)
 
 
@@ -155,6 +183,12 @@ def main():
                          byline)
     meta["og_type"] = "article"
     (DIST / "essay.html").write_text(page(meta, body, "why", "essay.html"))
+
+    # For AI coding agents: the build guide, and the manifest schema at the URL its $id names.
+    (DIST / "agents.md").write_text(agents_md())
+    schema_dir = DIST / "schema/0.1"
+    schema_dir.mkdir(parents=True)
+    shutil.copy(ROOT / "manifest/parbake.schema.json", schema_dir / "parbake.schema.json")
 
     # Search-engine and AI-crawler files: every crawler is welcome, and the sitemap lists every page.
     import datetime

@@ -3,7 +3,10 @@
 # Run after changing anything in manifest/.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
-dest="$root/parbake-skills/skills/parbake-manifest/references"
-cp "$root/manifest/parbake.schema.json" "$dest/parbake.schema.json"
-cp "$root/manifest/example.parbake.yaml" "$dest/example.parbake.yaml"
-echo "synced manifest schema + example into parbake-manifest"
+for skill in parbake-manifest parbake-build; do
+  dest="$root/parbake-skills/skills/$skill/references"
+  mkdir -p "$dest"
+  cp "$root/manifest/parbake.schema.json" "$dest/parbake.schema.json"
+  cp "$root/manifest/example.parbake.yaml" "$dest/example.parbake.yaml"
+  echo "synced manifest schema + example into $skill"
+done
