@@ -61,7 +61,8 @@ record them as done yourself.
   reach 60%, no unexplained scanner suppressions, and no records of restores or finish trials
   that did not happen. Assessors re-run the evidence. A real PB6 is worth more than a disputed
   PB9.
-- **Every level you work out is self-assessed.** Never write "accredited", "certified" or
+- **A level you work out from linked, dated evidence is self-assessed.** Without that
+  evidence it is only an estimate, "PB8 (est.)". Never write "accredited", "certified" or
   "attested". An accredited Parbake Level comes only from an independent Parbake Accredited
   Assessor and appears in the public registry.
 - **Don't sacrifice the developer's priorities.** If a Parbake item conflicts with what the

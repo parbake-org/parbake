@@ -88,7 +88,9 @@ before each release.
 - **Ask the developer first** before adding paid services, before running scans or load
   tests against anything other than a local or test environment, and before large
   restructuring.
-- **Every level you work out is self-assessed.** Write it as "PB7 · Self-assessed". Never
+- **A level you work out from linked, dated evidence is self-assessed.** Write it as
+  "PB7 · Self-assessed". A count of points marked met without that evidence is only an
+  estimate: "PB8 (est.)". Never
   call it accredited, certified or attested. Only a Parbake Accredited Assessor, independent
   of the publisher, can award an accredited Parbake Level.
 - **Evidence lapses** when it is more than 180 days old, or when the package moves to a new

@@ -54,8 +54,10 @@ Then ask, for example:
   without your explicit permission**.
 - **The skills evaluate only the packages you give them.** They never search for, suggest or
   recommend products. Choosing what to evaluate is your organisation's research.
-- Assessments are estimates, not certifications. A level you score yourself, including with
-  these skills, may be shown only labelled **self-assessed**. To advertise an **accredited
+- An assessment of someone else's product is an **estimate** ("PB 5–8 (est.)"), not a
+  certification. A level you score for your own package, including with these skills, may be
+  shown as **self-assessed** only when every point you count has its evidence linked, dated and
+  less than 180 days old. Otherwise it is only an estimate ("PB8 (est.)"). To advertise an **accredited
   Parbake Level**, a vendor must have it scored by an independent Parbake Accredited Assessor;
   the accredited badge names the assessor and links to the public registry (see parbake.org).
 - Spec: Parbake v0.1. Licence: Apache-2.0 (skills); CC BY 4.0 (specification).

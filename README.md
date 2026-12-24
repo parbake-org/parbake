@@ -32,8 +32,9 @@ In Claude Code:
 Other options, including the Claude apps and other agents, are in
 [parbake-skills/README.md](parbake-skills/README.md).
 
-The skills evaluate only the packages you give them. A result you produce yourself is
-**self-assessed**. Only a Parbake Accredited Assessor can score an **accredited Parbake Level**.
+The skills evaluate only the packages you give them. A result you produce yourself is an
+**estimate**, or, for your own package with evidence linked for every point you count, a
+**self-assessed** level. Only a Parbake Accredited Assessor can score an **accredited Parbake Level**.
 
 ## Comment on the standard
 - **Questions, ideas and general comments:** start a
