@@ -17,7 +17,7 @@
       "properties": {
         "kind": { "type": "string", "description": "e.g. test-report, coverage, sast, sca, secrets, container-scan, dast, load-test, restore-log, sbom, a11y, doc, finish-trial, review" },
         "ref": { "type": "string", "description": "Repo path or URL" },
-        "date": { "type": "string", "format": "date" },
+        "date": { "type": "string", "format": "date", "description": "When the evidence was produced. Freshness (spec section 7) is measured from it." },
         "commit": { "type": "string" },
         "note": { "type": "string" }
       }
@@ -30,7 +30,7 @@
         "met": { "type": "boolean" },
         "tier": { "enum": ["declared", "scanned", "attested"] },
         "attested_by": { "type": "string", "description": "Required when tier is attested; must be independent of the publisher" },
-        "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } }
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" }, "description": "Links to the point's minimum evidence. A met point with no evidence linked does not count towards a claimed level." }
       },
       "if": { "properties": { "tier": { "const": "attested" } } },
       "then": { "required": ["attested_by"] }
@@ -76,7 +76,7 @@
     },
     "points": {
       "type": "object",
-      "description": "Claims per Parbake point. Level = count of points with met: true.",
+      "description": "Claims per Parbake point. A level claimed as Parbake N counts only points with met: true whose minimum evidence is linked in evidence (spec v0.1 section 8). Evidence more than 180 days old no longer supports a claim (section 7), so give each entry a date.",
       "propertyNames": { "$ref": "#/$defs/pointId" },
       "additionalProperties": { "$ref": "#/$defs/claim" }
     },

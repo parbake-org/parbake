@@ -41,7 +41,9 @@ Show the user the journeys and claims and get confirmation before writing the fi
 ## 3. Validate and badge
 - If Python with `pyyaml` and `jsonschema` is available, validate the manifest against the
   schema. Quote dates in YAML ("2026-12-22").
-- Level = the number of points with `met: true`. Add a badge to the README:
+- Level = the number of points with `met: true` **and** their minimum evidence linked, each
+  entry dated. A point with no evidence linked, or evidence more than 180 days old, does not
+  count. Add a badge to the README:
 
   ```markdown
   [![Parbake 7/10, self-assessed](https://img.shields.io/badge/Parbake_self--assessed-7%2F10-c8873a)](https://parbake.org)

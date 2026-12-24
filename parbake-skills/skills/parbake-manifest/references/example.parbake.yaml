@@ -15,17 +15,18 @@ package:
   size_kloc: 18
 
 points:
-  journeys:   { met: true,  tier: scanned }
+  journeys:   { met: true,  tier: scanned,  evidence: [{ kind: manifest, ref: parbake.yaml, date: "2026-12-10", commit: 3f9a1c2, note: "schema-valid; every role has a journey" }] }
   proven:     { met: true,  tier: scanned,  evidence: [{ kind: test-report, ref: ci/artifacts/e2e.json, date: "2026-12-10", commit: 3f9a1c2 }] }
   tested:     { met: true,  tier: scanned,  evidence: [{ kind: coverage, ref: ci/artifacts/coverage.json, date: "2026-12-10", note: "71% lines" }] }
-  deployable: { met: true,  tier: scanned }
+  deployable: { met: true,  tier: scanned,  evidence: [{ kind: build-log, ref: ci/artifacts/clean-build.log, date: "2026-12-10", commit: 3f9a1c2 }, { kind: doc, ref: .env.example, date: "2026-12-10" }] }
   secured:    { met: true,  tier: scanned,  evidence: [{ kind: sca, ref: ci/artifacts/sca.json, date: "2026-12-10" }, { kind: dast, ref: ci/artifacts/zap.json, date: "2026-12-10" }] }
   performant: { met: false, tier: declared }
   operable:   { met: true,  tier: declared, evidence: [{ kind: restore-log, ref: docs/ops/restore-test-2026-11.md, date: "2026-11-28" }] }
-  documented: { met: true,  tier: declared }
+  documented: { met: true,  tier: declared, evidence: [{ kind: doc, ref: docs/user/, date: "2026-12-08" }, { kind: doc, ref: docs/admin/, date: "2026-12-08" }, { kind: doc, ref: docs/architecture.md, date: "2026-12-08" }] }
   finishable: { met: true,  tier: declared, evidence: [{ kind: finish-trial, ref: docs/finish-trial/rebrand-2026-12.md, date: "2026-12-05" }] }
   compliant:  { met: false, tier: declared }
-# => Parbake 8 (PB8 · Declared, because the lowest tier among met points is Declared)
+# => Parbake 8. Every met point has its evidence linked and dated, so the publisher may show
+#    "PB8 · Self-assessed". Only a Parbake Accredited Assessor can make it "PB8 · Accredited".
 
 performance_targets: { concurrent_users: 500, p95_ms: 800, data_volume: "2,000 employees, 5 years of history" }
 
